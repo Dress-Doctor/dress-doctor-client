@@ -1,15 +1,35 @@
 import { HStack, Image, Stack, Text } from '@chakra-ui/react'
 import { Link } from '@tanstack/react-router'
+import christmasMark from '#/assets/logos/dress-doctor-christmas.png'
 import mark from '#/assets/logos/dress-doctor-primary.svg'
+import { isChristmasSeason } from '#/data/season.data'
 import { m } from '#/paraglide/messages'
 
 /**
  * The mark and wordmark in the header.
  *
+ * At Christmas the logo with the Santa hat and trees replaces both.
+ *
  * The image is imported rather than pointed at `/logos/*` so the bundler emits
  * a hashed URL for it — the same reasoning as `components/logo.tsx`.
  */
 function SiteBrand() {
+  // The Christmas logo has the name written in it, so it stands alone.
+  if (isChristmasSeason()) {
+    return (
+      <Link to="/" aria-label="Dress Doctor">
+        <Image
+          src={christmasMark}
+          alt=""
+          h="64px"
+          w="auto"
+          htmlWidth={560}
+          htmlHeight={548}
+        />
+      </Link>
+    )
+  }
+
   return (
     <Link to="/" aria-label="Dress Doctor">
       <HStack gap={2.5} flex="none">
