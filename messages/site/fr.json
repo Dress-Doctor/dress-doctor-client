@@ -63,5 +63,8 @@
   "site_notFound_title": "Nous ne trouvons pas cette page",
   "site_notFound_body": "Le lien est peut-être faux, ou la page a changé de place. Revenons en arrière.",
   "site_notFound_home": "Aller à l'accueil",
-  "site_notFound_services": "Voir nos services"
+  "site_notFound_services": "Voir nos services",
+  "site_a11y_christmasGreeting": "Message de Noël",
+  "site_christmas_message": "Joyeux Noël de la part de Dress Doctor ! Réservez votre collecte tôt et portez des vêtements bien propres pour Noël.",
+  "site_footer_christmas": "Joyeux Noël et bonne année !"
 }
