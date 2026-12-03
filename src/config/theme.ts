@@ -225,10 +225,10 @@ export const chakraTheme = createSystem(
     theme: {
       /**
        * Ambient motion for the public website. Chakra ships the entrance
-       * keyframes (`fade-in`, `slide-from-bottom`); these four are the looping
+       * keyframes (`fade-in`, `slide-from-bottom`); these five are the looping
        * ones the marketing pages add — two hover bobs at different periods so
        * the floating cards never move in lockstep, a slow drift for the
-       * background glows, and the hero's scroll hint.
+       * background glows, the hero's scroll hint, and the Christmas snow.
        */
       keyframes: {
         'dd-float': {
@@ -242,6 +242,15 @@ export const chakraTheme = createSystem(
         'dd-drift': {
           '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
           '50%': { transform: 'translate(24px, -18px) scale(1.06)' },
+        },
+        'dd-snow': {
+          '0%': { transform: 'translate(0, 0)', opacity: '0' },
+          '10%': { opacity: '0.85' },
+          '90%': { opacity: '0.85' },
+          '100%': {
+            transform: 'translate(var(--dd-snow-drift), 105vh)',
+            opacity: '0',
+          },
         },
         'dd-bounce': {
           '0%, 100%': { transform: 'translateY(0)', opacity: '0.7' },

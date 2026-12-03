@@ -63,5 +63,8 @@
   "site_notFound_title": "We cannot find this page",
   "site_notFound_body": "The link may be wrong, or the page may have moved. Let us take you back.",
   "site_notFound_home": "Go to home page",
-  "site_notFound_services": "See our services"
+  "site_notFound_services": "See our services",
+  "site_a11y_christmasGreeting": "Christmas greeting",
+  "site_christmas_message": "Merry Christmas from Dress Doctor! Book your pickup early and wear clean clothes this Christmas.",
+  "site_footer_christmas": "Merry Christmas and a happy new year!"
 }

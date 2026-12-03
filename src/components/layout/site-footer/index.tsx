@@ -22,6 +22,7 @@ import {
   siteServices,
   siteSocials,
 } from '#/data/site.data'
+import { isChristmasSeason } from '#/data/season.data'
 import { m } from '#/paraglide/messages'
 import FooterColumn from './footer-column'
 
@@ -267,6 +268,7 @@ function SiteFooter() {
         >
           <Text>
             {m.site_footer_copyright({ year: new Date().getFullYear() })}
+            {isChristmasSeason() && ` · ${m.site_footer_christmas()}`}
           </Text>
 
           <HStack
