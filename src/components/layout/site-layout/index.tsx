@@ -2,7 +2,10 @@ import { Box, Flex, Link } from '@chakra-ui/react'
 import type { PropsWithChildren } from 'react'
 import SiteFooter from '#/components/layout/site-footer'
 import SiteHeader from '#/components/layout/site-header'
+import ChristmasBar from '#/components/site/christmas-bar'
+import Snowfall from '#/components/site/snowfall'
 import SiteModalsProvider from '#/components/site/site-modals'
+import { isChristmasSeason } from '#/data/season.data'
 import { m } from '#/paraglide/messages'
 
 const MAIN_ID = 'main-content'
@@ -15,6 +18,8 @@ const MAIN_ID = 'main-content'
  * break the header's `position: sticky`.
  */
 function SiteLayout({ children }: PropsWithChildren) {
+  const christmas = isChristmasSeason()
+
   return (
     <SiteModalsProvider>
       <Flex
@@ -44,6 +49,9 @@ function SiteLayout({ children }: PropsWithChildren) {
         >
           {m.site_a11y_skipToContent()}
         </Link>
+
+        {christmas && <ChristmasBar />}
+        {christmas && <Snowfall />}
 
         <SiteHeader />
 
