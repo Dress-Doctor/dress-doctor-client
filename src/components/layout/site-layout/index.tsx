@@ -4,6 +4,7 @@ import SiteFooter from '#/components/layout/site-footer'
 import SiteHeader from '#/components/layout/site-header'
 import ChristmasBar from '#/components/site/christmas-bar'
 import Snowfall from '#/components/site/snowfall'
+import WhatsappFloat from '#/components/site/whatsapp-float'
 import SiteModalsProvider from '#/components/site/site-modals'
 import { isChristmasSeason } from '#/data/season.data'
 import { m } from '#/paraglide/messages'
@@ -60,6 +61,8 @@ function SiteLayout({ children }: PropsWithChildren) {
         </Box>
 
         <SiteFooter />
+
+        <WhatsappFloat />
       </Flex>
     </SiteModalsProvider>
   )
