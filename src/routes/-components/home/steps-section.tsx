@@ -55,19 +55,28 @@ function Step({ step, delay }: { step: HomeStepDto; delay: number }) {
   )
 }
 
+interface StepsSectionProps {
+  /** The home page's four steps unless a page brings its own. */
+  steps?: HomeStepDto[]
+  eyebrow?: string
+  title?: string
+  lead?: string
+}
+
 /**
  * The four steps between a basket and a wardrobe, strung along a single line
  * that fades from turquoise into the amber of the final delivery.
  */
-function StepsSection() {
+function StepsSection({
+  steps = homeSteps,
+  eyebrow = m.home_steps_eyebrow(),
+  title = m.home_steps_title(),
+  lead = m.home_steps_lead(),
+}: StepsSectionProps) {
   return (
     <SiteContainer as="section" pt={{ base: 16, md: '120px' }}>
       <Reveal maxW="620px" mx="auto" mb={16} textAlign="center">
-        <SectionHeading
-          eyebrow={m.home_steps_eyebrow()}
-          title={m.home_steps_title()}
-          lead={m.home_steps_lead()}
-        />
+        <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
       </Reveal>
 
       <Box position="relative">
@@ -89,7 +98,7 @@ function StepsSection() {
           gap="22px"
           rowGap={12}
         >
-          {homeSteps.map((step, index) => (
+          {steps.map((step, index) => (
             <Step key={step.id} step={step} delay={index * 90} />
           ))}
         </SimpleGrid>

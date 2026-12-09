@@ -99,6 +99,8 @@ const icons = {
   orders: LuClipboardList,
   payments: LuBanknote,
   clock: LuClock,
+  truck: LuTruck,
+  wallet: LuWallet,
   check: LuCheck,
   secure: LuShieldCheck,
   sparkles: LuSparkles,
