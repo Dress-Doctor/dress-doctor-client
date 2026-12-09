@@ -3,7 +3,7 @@ import CtaSection from '#/components/site/cta-section'
 import {
   localizedShareImage,
   pageHead,
-  servicesShareImages,
+  washPerKgShareImages,
 } from '#/data/seo.data'
 import { washFoldFaqs, washFoldSteps } from '#/data/services.data'
 import { sitePaths } from '#/data/site.data'
@@ -22,8 +22,8 @@ export const Route = createFileRoute('/_site/services/wash-per-kg')({
       title: m.services_washFold_meta_title(),
       description: m.services_washFold_meta_description(),
       image: localizedShareImage(
-        servicesShareImages,
-        m.services_meta_ogImageAlt(),
+        washPerKgShareImages,
+        m.services_washFold_meta_ogImageAlt(),
       ),
       breadcrumbs: [
         { name: m.services_breadcrumb_home(), path: sitePaths.home },
