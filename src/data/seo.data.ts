@@ -88,6 +88,17 @@ export const servicesShareImages: Record<Locale, string> = {
   fr: publicUrl('/opengraph-services-fr.jpg'),
 }
 
+/**
+ * The Wash per kg page share image: the page's title, its "from" price and
+ * its three facts over the hero photo, in that language. Same size and type
+ * as `shareImages`. The price is in the picture, so change it here too when
+ * `site_service_washFold_price` changes.
+ */
+export const washPerKgShareImages: Record<Locale, string> = {
+  en: publicUrl('/opengraph-wash-per-kg-en.jpg'),
+  fr: publicUrl('/opengraph-wash-per-kg-fr.jpg'),
+}
+
 /** A page's own share image in the visitor's language, for `pageHead`. */
 export function localizedShareImage(
   images: Record<Locale, string>,
