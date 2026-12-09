@@ -32,7 +32,7 @@ import { Route as SiteServicesBeddingAndHomeRouteImport } from './routes/_site/s
 import { Route as SiteServicesDryCleaningRouteImport } from './routes/_site/services/dry-cleaning'
 import { Route as SiteServicesIroningRouteImport } from './routes/_site/services/ironing'
 import { Route as SiteServicesShoeCareRouteImport } from './routes/_site/services/shoe-care'
-import { Route as SiteServicesWashAndFoldRouteImport } from './routes/_site/services/wash-and-fold'
+import { Route as SiteServicesWashPerKgRouteImport } from './routes/_site/services/wash-per-kg'
 import { Route as SiteServicesWashPerPieceRouteImport } from './routes/_site/services/wash-per-piece'
 import { Route as SiteAccountOrdersIndexRouteImport } from './routes/_site/account/orders/index'
 import { Route as SiteAccountOrdersOrderCodeRouteImport } from './routes/_site/account/orders/$orderCode'
@@ -152,9 +152,9 @@ const SiteServicesShoeCareRoute = SiteServicesShoeCareRouteImport.update({
   path: '/services/shoe-care',
   getParentRoute: () => SiteRoute,
 } as any)
-const SiteServicesWashAndFoldRoute = SiteServicesWashAndFoldRouteImport.update({
-  id: '/services/wash-and-fold',
-  path: '/services/wash-and-fold',
+const SiteServicesWashPerKgRoute = SiteServicesWashPerKgRouteImport.update({
+  id: '/services/wash-per-kg',
+  path: '/services/wash-per-kg',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteServicesWashPerPieceRoute =
@@ -196,7 +196,7 @@ export interface FileRoutesByFullPath {
   '/services/dry-cleaning': typeof SiteServicesDryCleaningRoute
   '/services/ironing': typeof SiteServicesIroningRoute
   '/services/shoe-care': typeof SiteServicesShoeCareRoute
-  '/services/wash-and-fold': typeof SiteServicesWashAndFoldRoute
+  '/services/wash-per-kg': typeof SiteServicesWashPerKgRoute
   '/services/wash-per-piece': typeof SiteServicesWashPerPieceRoute
   '/account/': typeof SiteAccountIndexRoute
   '/services/': typeof SiteServicesIndexRoute
@@ -223,7 +223,7 @@ export interface FileRoutesByTo {
   '/services/dry-cleaning': typeof SiteServicesDryCleaningRoute
   '/services/ironing': typeof SiteServicesIroningRoute
   '/services/shoe-care': typeof SiteServicesShoeCareRoute
-  '/services/wash-and-fold': typeof SiteServicesWashAndFoldRoute
+  '/services/wash-per-kg': typeof SiteServicesWashPerKgRoute
   '/services/wash-per-piece': typeof SiteServicesWashPerPieceRoute
   '/account': typeof SiteAccountIndexRoute
   '/services': typeof SiteServicesIndexRoute
@@ -253,7 +253,7 @@ export interface FileRoutesById {
   '/_site/services/dry-cleaning': typeof SiteServicesDryCleaningRoute
   '/_site/services/ironing': typeof SiteServicesIroningRoute
   '/_site/services/shoe-care': typeof SiteServicesShoeCareRoute
-  '/_site/services/wash-and-fold': typeof SiteServicesWashAndFoldRoute
+  '/_site/services/wash-per-kg': typeof SiteServicesWashPerKgRoute
   '/_site/services/wash-per-piece': typeof SiteServicesWashPerPieceRoute
   '/_site/account/': typeof SiteAccountIndexRoute
   '/_site/services/': typeof SiteServicesIndexRoute
@@ -283,7 +283,7 @@ export interface FileRouteTypes {
     | '/services/dry-cleaning'
     | '/services/ironing'
     | '/services/shoe-care'
-    | '/services/wash-and-fold'
+    | '/services/wash-per-kg'
     | '/services/wash-per-piece'
     | '/account/'
     | '/services/'
@@ -310,7 +310,7 @@ export interface FileRouteTypes {
     | '/services/dry-cleaning'
     | '/services/ironing'
     | '/services/shoe-care'
-    | '/services/wash-and-fold'
+    | '/services/wash-per-kg'
     | '/services/wash-per-piece'
     | '/account'
     | '/services'
@@ -339,7 +339,7 @@ export interface FileRouteTypes {
     | '/_site/services/dry-cleaning'
     | '/_site/services/ironing'
     | '/_site/services/shoe-care'
-    | '/_site/services/wash-and-fold'
+    | '/_site/services/wash-per-kg'
     | '/_site/services/wash-per-piece'
     | '/_site/account/'
     | '/_site/services/'
@@ -514,11 +514,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteServicesShoeCareRouteImport
       parentRoute: typeof SiteRoute
     }
-    '/_site/services/wash-and-fold': {
-      id: '/_site/services/wash-and-fold'
-      path: '/services/wash-and-fold'
-      fullPath: '/services/wash-and-fold'
-      preLoaderRoute: typeof SiteServicesWashAndFoldRouteImport
+    '/_site/services/wash-per-kg': {
+      id: '/_site/services/wash-per-kg'
+      path: '/services/wash-per-kg'
+      fullPath: '/services/wash-per-kg'
+      preLoaderRoute: typeof SiteServicesWashPerKgRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/services/wash-per-piece': {
@@ -584,7 +584,7 @@ interface SiteRouteChildren {
   SiteServicesDryCleaningRoute: typeof SiteServicesDryCleaningRoute
   SiteServicesIroningRoute: typeof SiteServicesIroningRoute
   SiteServicesShoeCareRoute: typeof SiteServicesShoeCareRoute
-  SiteServicesWashAndFoldRoute: typeof SiteServicesWashAndFoldRoute
+  SiteServicesWashPerKgRoute: typeof SiteServicesWashPerKgRoute
   SiteServicesWashPerPieceRoute: typeof SiteServicesWashPerPieceRoute
   SiteServicesIndexRoute: typeof SiteServicesIndexRoute
 }
@@ -608,7 +608,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteServicesDryCleaningRoute: SiteServicesDryCleaningRoute,
   SiteServicesIroningRoute: SiteServicesIroningRoute,
   SiteServicesShoeCareRoute: SiteServicesShoeCareRoute,
-  SiteServicesWashAndFoldRoute: SiteServicesWashAndFoldRoute,
+  SiteServicesWashPerKgRoute: SiteServicesWashPerKgRoute,
   SiteServicesWashPerPieceRoute: SiteServicesWashPerPieceRoute,
   SiteServicesIndexRoute: SiteServicesIndexRoute,
 }
