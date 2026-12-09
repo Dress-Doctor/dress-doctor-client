@@ -32,6 +32,7 @@ Extra clothes beyond a plan are charged at the normal price, per piece or per kg
 
 - [Home](https://www.dressdoctor.io/) — Overview of services, pricing, monthly plans and frequently asked questions.
 - [Services](https://www.dressdoctor.io/services) — Available services and information to help customers choose.
+- [Wash per kg](https://www.dressdoctor.io/services/wash-per-kg) — Wash & fold (700 XAF per kg) and Wash, dry & iron (1,000 XAF per kg), with a price check and common questions.
 - [About us](https://www.dressdoctor.io/about) — The story behind Dress Doctor, what we do, how it works, our team, our factory and office locations, and our promise to customers.
 - [Terms of Service](https://www.dressdoctor.io/terms) — Booking conditions, payments, service policies and issue resolution.
 - [Privacy Policy](https://www.dressdoctor.io/privacy) — How customer information is handled.

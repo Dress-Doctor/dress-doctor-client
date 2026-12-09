@@ -6,7 +6,15 @@ import SectionHeading from '#/components/site/section-heading'
 import SiteContainer from '#/components/site/site-container'
 import { homeFaqs } from '#/data/home.data'
 import { siteContact } from '#/data/site.data'
+import type { HomeFaqDto } from '#/interfaces/site.dto'
 import { m } from '#/paraglide/messages'
+
+interface FaqSectionProps {
+  /** The home page's questions unless a page brings its own. */
+  faqs?: HomeFaqDto[]
+  eyebrow?: string
+  title?: string
+}
 
 /**
  * The five questions a first-time customer asks, as a single-open accordion.
@@ -15,8 +23,12 @@ import { m } from '#/paraglide/messages'
  * real button that reports its expanded state, and the answer is associated
  * with it — which is the whole value of an FAQ to a screen reader.
  */
-function FaqSection() {
-  const [open, setOpen] = useState<string[]>([homeFaqs[0].id])
+function FaqSection({
+  faqs = homeFaqs,
+  eyebrow = m.home_faq_eyebrow(),
+  title = m.home_faq_title(),
+}: FaqSectionProps) {
+  const [open, setOpen] = useState<string[]>([faqs[0].id])
 
   return (
     <SiteContainer
@@ -27,10 +39,7 @@ function FaqSection() {
       pt={{ base: 16, md: '120px' }}
     >
       <Reveal mb={12} textAlign="center">
-        <SectionHeading
-          eyebrow={m.home_faq_eyebrow()}
-          title={m.home_faq_title()}
-        />
+        <SectionHeading eyebrow={eyebrow} title={title} />
       </Reveal>
 
       <Reveal delay={80}>
@@ -41,7 +50,7 @@ function FaqSection() {
           onValueChange={(event) => setOpen(event.value)}
         >
           <Stack gap={3}>
-            {homeFaqs.map((faq) => {
+            {faqs.map((faq) => {
               const expanded = open.includes(faq.id)
 
               return (
