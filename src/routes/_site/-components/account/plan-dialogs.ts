@@ -23,6 +23,8 @@ export interface PlanDialogCopyDto {
 export function planDialogCopy(
   action: PlanActionKind,
   status: PlanStatusDto,
+  /** The pieces are used up, so a renewal starts today and drops what is left. */
+  piecesOut = false,
 ): PlanDialogCopyDto {
   if (action === 'pause') {
     return {
@@ -40,7 +42,9 @@ export function planDialogCopy(
       body:
         status === 'EXPIRED'
           ? m.account_plan_renew_bodyEnded()
-          : m.account_plan_renew_bodyRunning(),
+          : piecesOut
+            ? m.account_plan_renew_bodyPiecesOut()
+            : m.account_plan_renew_bodyRunning(),
       confirm: m.account_plan_renew_confirm(),
       keep: m.account_plan_renew_keep(),
       destructive: false,
