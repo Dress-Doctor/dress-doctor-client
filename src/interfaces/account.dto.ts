@@ -176,6 +176,17 @@ export interface MyPlanDto {
   quotaAmount: number
 }
 
+/** One part of what a plan gives in a period, with what is left of it. */
+export interface PlanAllowanceDto {
+  /** `main` is the pieces or kilos the plan is sold on. */
+  kind: 'main' | 'bedsheets' | 'curtainDuvetKg'
+  unit: 'pieces' | 'kg'
+  given: number
+  used: number
+  left: number
+  isOut: boolean
+}
+
 /** One of the customer's own plans, or plan requests. */
 export interface MySubscriptionDto {
   _id: string
@@ -187,6 +198,8 @@ export interface MySubscriptionDto {
   /** What the customer pays each cycle, as it was when they asked. */
   price?: number
   remainingQuota: number
+  /** Every part of the plan. Only some plans have more than `main`. */
+  allowances?: PlanAllowanceDto[]
   /** Whether the allowance is used up. Separate from `status`. */
   consumptionStatus?: 'AVAILABLE' | 'CONSUMED'
   /** Set on an ended plan: its date passed, or its allowance ran out. */

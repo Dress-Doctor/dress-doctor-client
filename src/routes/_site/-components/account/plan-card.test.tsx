@@ -205,6 +205,96 @@ describe('PlanCard', () => {
     })
   })
 
+  describe('bedsheets and kilos beside the pieces', () => {
+    const extras = (bedsheets: number, kg: number) => [
+      {
+        kind: 'bedsheets' as const,
+        unit: 'pieces' as const,
+        given: 4,
+        used: 4 - bedsheets,
+        left: bedsheets,
+        isOut: bedsheets === 0,
+      },
+      {
+        kind: 'curtainDuvetKg' as const,
+        unit: 'kg' as const,
+        given: 3,
+        used: 3 - kg,
+        left: kg,
+        isOut: kg === 0,
+      },
+    ]
+    const piecesOut = (over: Partial<MySubscriptionDto> = {}) =>
+      plan({
+        remainingQuota: 0,
+        awaitingRenewal: true,
+        allowances: extras(4, 2.5),
+        ...over,
+      })
+
+    it('says what is left of each', () => {
+      show(plan({ allowances: extras(3, 2.5) }))
+
+      expect(screen.getByText('62 of 100 pieces left')).toBeTruthy()
+      expect(screen.getByText('3 of 4 bedsheets left')).toBeTruthy()
+      expect(
+        screen.getByText('2.5 of 3 kg left for curtains, duvets and blankets'),
+      ).toBeTruthy()
+      expect(screen.queryByText(/still running/)).toBeNull()
+    })
+
+    it('shows nothing about them on a plan without any', () => {
+      show(plan())
+
+      expect(document.body.textContent).not.toMatch(/bedsheets|curtains/)
+    })
+
+    it('tells apart what is used up and what can still be used', () => {
+      show(piecesOut({ allowances: extras(4, 0) }))
+
+      expect(screen.getByText('All your pieces are used')).toBeTruthy()
+      expect(screen.getByText('4 of 4 bedsheets left')).toBeTruthy()
+      expect(
+        screen.getByText(
+          'All your kilos for curtains, duvets and blankets are used',
+        ),
+      ).toBeTruthy()
+      expect(
+        screen.getByText(/still running. Use what is left by 11 Nov 2026/),
+      ).toBeTruthy()
+      // Not the note for a plan whose date is near.
+      expect(screen.queryByText(/Your plan ends on/)).toBeNull()
+    })
+
+    it('warns that renewing now starts today and loses what is left', async () => {
+      show(piecesOut())
+
+      fireEvent.click(button(/renew my plan/i)!)
+      const dialog = await screen.findByRole('alertdialog')
+
+      expect(within(dialog).getByText(/starts today/)).toBeTruthy()
+      expect(
+        within(dialog).getByText(/lose any bedsheets or kilos/),
+      ).toBeTruthy()
+    })
+
+    it('still says the next period waits when pieces are left', async () => {
+      show(plan({ awaitingRenewal: true, allowances: extras(4, 3) }))
+
+      fireEvent.click(button(/renew my plan/i)!)
+      const dialog = await screen.findByRole('alertdialog')
+
+      expect(within(dialog).getByText(/starts when this one ends/)).toBeTruthy()
+    })
+
+    it('does not offer renewal again once it is confirmed', () => {
+      show(piecesOut({ renewalConfirmed: true }))
+
+      expect(button(/renew my plan/i)).toBeNull()
+      expect(screen.queryByText(/a new period starts today/)).toBeNull()
+    })
+  })
+
   describe('which buttons it offers', () => {
     it('lets a running plan be paused or ended, not resumed', () => {
       show(plan())
