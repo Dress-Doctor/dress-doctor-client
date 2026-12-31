@@ -4,13 +4,19 @@ import SiteButton from '#/components/site/site-button'
 import icons from '#/config/icons'
 import { accountErrorText, planStatusView } from '#/data/account.data'
 import { usePlanActions } from '#/hooks/use-plan-actions'
-import type { MySubscriptionDto } from '#/interfaces/account.dto'
+import type {
+  MySubscriptionDto,
+  PlanAllowanceDto,
+} from '#/interfaces/account.dto'
 import {
   allowanceText,
   cycleText,
   formatDate,
   formatMoney,
+  formatNumber,
+  piecesAreOut,
   planActions,
+  planExtras,
   planName,
   planPrice,
   quotaMeter,
@@ -29,7 +35,9 @@ function Meter({ plan }: { plan: MySubscriptionDto }) {
   const meter = quotaMeter(plan)
   const left =
     plan.quotaType === 'PIECES'
-      ? m.account_plan_leftPieces({ left: meter.left, total: meter.total })
+      ? meter.left > 0
+        ? m.account_plan_leftPieces({ left: meter.left, total: meter.total })
+        : m.account_plan_usedPieces()
       : m.account_plan_leftKg({ left: meter.left, total: meter.total })
 
   return (
@@ -49,6 +57,42 @@ function Meter({ plan }: { plan: MySubscriptionDto }) {
       <Text fontWeight="semibold" color="site.ink">
         {left}
       </Text>
+    </Stack>
+  )
+}
+
+/** What is left of one extra, or that it is used up. */
+function extraText({ kind, left, given, isOut }: PlanAllowanceDto): string {
+  if (kind === 'bedsheets') {
+    return isOut
+      ? m.account_plan_usedBedsheets()
+      : m.account_plan_leftBedsheets({ left, total: given })
+  }
+  return isOut
+    ? m.account_plan_usedHeavy()
+    : m.account_plan_leftHeavy({
+        left: formatNumber(left),
+        total: formatNumber(given),
+      })
+}
+
+/** The bedsheets and kilos a plan gives beside its pieces, one line each. */
+function Extras({ plan }: { plan: MySubscriptionDto }) {
+  const extras = planExtras(plan)
+  if (extras.length === 0) return null
+
+  return (
+    <Stack as="ul" role="list" listStyleType="none" gap={1}>
+      {extras.map((extra) => (
+        <Text
+          as="li"
+          key={extra.kind}
+          fontWeight="semibold"
+          color={extra.isOut ? 'site.ink-muted' : 'site.ink'}
+        >
+          {extraText(extra)}
+        </Text>
+      ))}
     </Stack>
   )
 }
@@ -74,6 +118,7 @@ function PlanCard({
   onChanged: () => void
 }) {
   const actions = planActions(plan.status, plan)
+  const piecesOut = piecesAreOut(plan)
   const { pause, resume, cancel, renew } = usePlanActions()
 
   // The action stays set while the dialog fades out, so its words do not
@@ -84,7 +129,7 @@ function PlanCard({
 
   const mutations = { pause, resume, cancel, renew }
   const active = mutations[asking]
-  const copy = planDialogCopy(asking, plan.status)
+  const copy = planDialogCopy(asking, plan.status, piecesOut)
 
   const ask = (action: PlanActionKind) => {
     setAsking(action)
@@ -141,6 +186,7 @@ function PlanCard({
       </Stack>
 
       {(live || ended) && <Meter plan={plan} />}
+      {live && <Extras plan={plan} />}
 
       {live && plan.currentPeriodStart && plan.currentPeriodEnd && (
         <Text fontSize="14.5px" color="site.ink-muted">
@@ -160,8 +206,18 @@ function PlanCard({
         </Text>
       )}
 
+      {/* No pieces left, but the plan runs on for its bedsheets and kilos. */}
+      {piecesOut && (
+        <Text lineHeight="1.6" textWrap="pretty" color="site.ink-muted">
+          {m.account_plan_piecesOut({
+            date: formatDate(plan.currentPeriodEnd) ?? '',
+          })}
+          {actions.renew && ` ${m.account_plan_piecesOutRenew()}`}
+        </Text>
+      )}
+
       {/* The plan is ending and we need to hear from the customer. */}
-      {plan.status === 'ACTIVE' && actions.renew && (
+      {plan.status === 'ACTIVE' && actions.renew && !piecesOut && (
         <Text lineHeight="1.6" textWrap="pretty" color="site.ink-muted">
           {m.account_plan_renewDue({
             date: formatDate(plan.currentPeriodEnd) ?? '',

@@ -6,6 +6,7 @@ import type {
   MyProfileDto,
   MySubscriptionDto,
   OrderStatusDto,
+  PlanAllowanceDto,
   PlanStatusDto,
   UpdateProfileDataDto,
 } from '#/interfaces/account.dto'
@@ -55,6 +56,10 @@ export function formatPickupWhen(pickupDate: string, pickupTime: string) {
   const window = pickupWindows.find((item) => item.apiValue === pickupTime)
   return `${day} · ${window ? `${window.label()} (${window.hours()})` : pickupTime}`
 }
+
+/** A weight, with the decimal mark of the reader's language: 2.5 or 2,5. */
+export const formatNumber = (value: number) =>
+  new Intl.NumberFormat(dateLocale()).format(value)
 
 /** "40 000 XAF". Whole francs: the shop has no coins smaller than that. */
 export const formatMoney = (amount: number) => utils.toXaf(amount)
@@ -181,6 +186,23 @@ export function quotaMeter(subscription: MySubscriptionDto): QuotaMeterDto {
     total === 0 ? 0 : Math.min(Math.round((used / total) * 100), 100)
   return { total, left, used, percentUsed }
 }
+
+/** What the plan gives beside its pieces: bedsheets, and kilos for heavy items. */
+export const planExtras = (
+  plan: Pick<MySubscriptionDto, 'allowances'>,
+): PlanAllowanceDto[] =>
+  (plan.allowances ?? []).filter((part) => part.kind !== 'main')
+
+/**
+ * The pieces are used up but the plan runs on, because it has bedsheets or
+ * kilos left. Renewing it now starts a new period today, not at the end date.
+ */
+export const piecesAreOut = (
+  plan: Pick<MySubscriptionDto, 'status' | 'quotaType' | 'remainingQuota'>,
+): boolean =>
+  plan.status === 'ACTIVE' &&
+  plan.quotaType === 'PIECES' &&
+  plan.remainingQuota <= 0
 
 /** The statuses a plan is still alive in. */
 const LIVE: readonly PlanStatusDto[] = ['ACTIVE', 'PAUSED']
